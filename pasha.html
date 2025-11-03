@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    label, input, select {
+      display: block;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2>BMI Calculator</h2>
+  <form id="bmiForm" onsubmit="goToResult(event)">
+    <label>Age:
+      <input type="number" id="age" required>
+    </label>
+    <label>Gender:
+      <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </label>
+    <label>Height (cm):
+      <input type="number" id="height" required>
+    </label>
+    <label>Weight (kg):
+      <input type="number" id="weight" required>
+    </label>
+    <button type="submit">Calculate BMI</button>
+  </form>
+
+  <script>
+    function goToResult(event) {
+      event.preventDefault();
+      const age = document.getElementById('age').value;
+      const gender = document.getElementById('gender').value;
+      const height = document.getElementById('height').value;
+      const weight = document.getElementById('weight').value;
+      const query = ?age=${age}&gender=${gender}&height=${height}&weight=${weight};
+      window.location.href = "result.html" + query;
+    }
+  </script>
+</body>
+</html>
